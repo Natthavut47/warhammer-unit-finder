@@ -1,0 +1,27 @@
+services:
+
+  # Frontend container uses Nginx to display the website.
+  frontend:
+    image: nginx:alpine
+
+    # Map port 8080 on the computer to port 80 in the container.
+    ports:
+      - "8080:80"
+
+    # Mount frontend files into the Nginx web directory.
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+
+    # Start the backend service before the frontend.
+    depends_on:
+      - backend
+
+  # Backend container builds a custom image from our Dockerfile.
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    # Map port 3000 on the computer to port 3000 in the container.
+    ports:
+      - "3000:3000"
